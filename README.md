@@ -22,11 +22,11 @@ The workflow includes data cleaning, sentiment label engineering, text preproces
 
 ### Sentiment Mapping
 
-| CSAT Score | Sentiment                    |
-| ---------- | ---------------------------- |
-| 1, 2       | Negative                     |
-| 3          | Excluded (Neutral/Ambiguous) |
-| 4, 5       | Positive                     |
+| CSAT Score | Sentiment |
+|---|---|
+| 1, 2 | Negative |
+| 3 | Excluded (Neutral/Ambiguous) |
+| 4, 5 | Positive |
 
 ## Exploratory Data Analysis
 
@@ -34,7 +34,7 @@ The workflow includes data cleaning, sentiment label engineering, text preproces
 
 The dataset contains an imbalanced distribution of customer sentiment, with approximately 79.4% positive and 20.6% negative remarks.
 
-
+![Binary Sentiment Distribution](images/sentiment-distribution.png)
 
 ## Text Preprocessing
 
@@ -59,7 +59,7 @@ Four recurrent neural network architectures were implemented and evaluated:
 3. LSTM (Long Short-Term Memory)
 4. BiLSTM (Bidirectional LSTM)
 
-### Model Architecture Improvements
+### Model Architecture
 
 The models use a sequence-based architecture with:
 
@@ -78,23 +78,23 @@ Additional training techniques include Adam optimizer, gradient clipping, label 
 
 The models were compared using Test Accuracy, ROC-AUC, Weighted F1, and Macro F1.
 
-
+![Model Performance Comparison](images/model-performance-comparison.png)
 
 ### ROC Curve Comparison
 
-
+![ROC Curve Comparison](images/roc-curve-comparison.png)
 
 ## Final Model: GRU
 
 The GRU model was selected based on its overall evaluation performance.
 
-| Evaluation Metric   |  Score |
-| ------------------- | -----: |
-| Test Accuracy       | 89.57% |
-| ROC-AUC             | 91.74% |
-| Weighted F1-Score   | 89.33% |
-| Macro F1-Score      | 83.32% |
-| Optimized Threshold |   0.48 |
+| Evaluation Metric | Score |
+|---|---:|
+| Test Accuracy | 89.57% |
+| ROC-AUC | 91.74% |
+| Weighted F1-Score | 89.33% |
+| Macro F1-Score | 83.32% |
+| Optimized Threshold | 0.48 |
 
 The classification threshold was optimized using the validation dataset to maximize Macro F1.
 
@@ -102,7 +102,7 @@ The classification threshold was optimized using the validation dataset to maxim
 
 The confusion matrix below shows the final GRU model's classification performance on the test dataset using the optimized threshold.
 
-
+![GRU Confusion Matrix](images/gru-confusion-matrix.png)
 
 ## Streamlit Application Preview
 
@@ -110,11 +110,11 @@ An interactive Streamlit interface was developed to demonstrate individual custo
 
 ### Application Interface
 
-
+![Streamlit Application Interface](images/streamlit-home.png)
 
 ### Sentiment Prediction Result
 
-
+![Sentiment Prediction Result](images/sentiment-result.png)
 
 *The screenshots demonstrate the locally tested application. The Streamlit source code and trained inference artifacts are not included in this repository.*
 
